@@ -1,0 +1,52 @@
+﻿@model QLBH.Models.Product
+
+<h2>Tạo sản phẩm mới</h2>
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Tên sản phẩm</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label">Giá sản phẩm</label>
+                <input asp-for="Price" type="number" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Mô tả sản phẩm</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label">Loại sản phẩm</label>
+                <select asp-for="CategoryId" asp-items="@((SelectList)ViewBag.Categories)" class="form-control">
+                    <option value="">-- Chọn loại sản phẩm --</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="mb-3 border p-3 bg-light">
+                <label class="fw-bold">Hình ảnh sản phẩm (600x600)</label>
+                <div class="mt-2">
+                    <label>Cách 1: Chọn file từ máy tính</label>
+                    <input type="file" asp-for="ImageFile" class="form-control" accept="image/*" />
+                </div>
+                <div class="text-center my-2 text-muted">--- HOẶC ---</div>
+                <div>
+                    <label>Cách 2: Dán URL ảnh trực tiếp</label>
+                    <input type="text" asp-for="ImageUrl" class="form-control" placeholder="/images/iphone13.jpg" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy bỏ</a>
+    </div>
+</form>

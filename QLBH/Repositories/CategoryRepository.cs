@@ -1,0 +1,48 @@
+﻿using Microsoft.EntityFrameworkCore;
+using QLBH.Models;
+
+namespace QLBH.Repositories
+{
+    public class CategoryRepository : ICategoryRepository
+    {
+        private readonly ApplicationDbContext _db;
+
+        public CategoryRepository(ApplicationDbContext db)
+        {
+            _db = db;
+        }
+
+        public async Task<IEnumerable<Category>> GetAllAsync()
+        {
+            // Sử dụng await và ToListAsync() để lấy dữ liệu bất đồng bộ
+            return await _db.Categories.ToListAsync();
+        }
+
+        public async Task<Category> GetByIdAsync(int id)
+        {
+            return await _db.Categories.FindAsync(id);
+        }
+
+        public async Task AddAsync(Category category)
+        {
+            await _db.Categories.AddAsync(category);
+            await _db.SaveChangesAsync(); // Lưu thay đổi bất đồng bộ
+        }
+
+        public async Task UpdateAsync(Category category)
+        {
+            _db.Categories.Update(category);
+            await _db.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var category = await _db.Categories.FindAsync(id);
+            if (category != null)
+            {
+                _db.Categories.Remove(category);
+                await _db.SaveChangesAsync();
+            }
+        }
+    }
+}
